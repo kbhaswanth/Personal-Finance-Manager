@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Transactions</h3>
+
+<a href="/transaction/add" class="btn btn-dark mb-3">+ Add Transaction</a>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Date</th>
+        <th>Account</th>
+        <th>Category</th>
+        <th>Amount</th>
+        <th>Description</th>
+    </tr>
+
+    {% for t in transactions %}
+    <tr>
+        <td>{{ t.date.strftime('%Y-%m-%d') }}</td>
+        <td>{{ t.account_id }}</td>
+        <td>{{ t.category_id }}</td>
+        <td>₹ {{ t.amount }}</td>
+        <td>{{ t.description }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Categories</h3>
+
+<form method="POST" class="row g-3">
+
+    <div class="col-md-5">
+        <input name="name" class="form-control" placeholder="Category Name" required>
+    </div>
+
+    <div class="col-md-5">
+        <select name="type" class="form-control" required>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button class="btn btn-dark w-100">Add</button>
+    </div>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered mt-4">
+    <tr>
+        <th>Category</th>
+        <th>Type</th>
+    </tr>
+
+    {% for c in categories %}
+    <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.type }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

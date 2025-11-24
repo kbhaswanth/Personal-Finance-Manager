@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+
+<div style="display:flex; gap:1rem; margin-bottom:1rem;">
+  <div style="padding:12px; background:#e6ffe6; border-radius:6px;">
+    <h4>Total Income</h4>
+    <h3>₹ {{ total_income | round(2) }}</h3>
+  </div>
+
+  <div style="padding:12px; background:#ffe6e6; border-radius:6px;">
+    <h4>Total Expense</h4>
+    <h3>₹ {{ total_expense | round(2) }}</h3>
+  </div>
+
+  <div style="padding:12px; background:#e6f0ff; border-radius:6px;">
+    <h4>Balance</h4>
+    <h3>₹ {{ balance | round(2) }}</h3>
+  </div>
+</div>
+
+<h3>Accounts</h3>
+<ul>
+  {% for acc in accounts %}
+    <li>{{ acc.name }} — {{ acc.balance }} {{ acc.currency }}</li>
+  {% else %}
+    <li>No accounts yet.</li>
+  {% endfor %}
+</ul>
+
+<h3>Recent Transactions</h3>
+<ul>
+  {% for tx in transactions %}
+    <li>{{ tx.date.strftime('%Y-%m-%d') if tx.date else tx.date }} — {{ tx.description }} — ₹ {{ tx.amount }} ({{ tx.type }})</li>
+  {% else %}
+    <li>No transactions yet.</li>
+  {% endfor %}
+</ul>
+
+<h3>Category Totals</h3>
+<ul>
+  {% for c in cat_totals %}
+    <li>{{ c.category }} : ₹ {{ c.amount | round(2) }}</li>
+  {% else %}
+    <li>No category totals available.</li>
+  {% endfor %}
+</ul>
+
+<a href="{{ url_for('export_csv') }}">Export CSV</a>
+
+{% endblock %}
